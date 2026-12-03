@@ -1,0 +1,163 @@
+<!-- ============================================================
+     CCA — WHO WE SERVE
+     ============================================================ -->
+<article class="sectors-page" aria-labelledby="sectors-title">
+
+  <!-- HERO -->
+  <section class="sectors-hero" aria-labelledby="sectors-title">
+    <div class="sectors-container sectors-hero__grid">
+      <div class="sectors-hero__copy">
+        <p class="sectors-eyebrow">
+          <span class="sectors-eyebrow__rule" aria-hidden="true"></span>
+          WHO WE SERVE <span class="sectors-eyebrow__count">/ 04</span>
+        </p>
+
+        <h1 id="sectors-title">
+          Every institution has a story.
+          <em>Make it clear.</em>
+        </h1>
+
+        <p class="sectors-hero__lead">
+          Strategic communication support for the organizations shaping
+          institutions, businesses, and development in Rwanda and the region.
+        </p>
+
+        <p class="sectors-hero__description">
+          CCA works across public, private, and development contexts, helping
+          organizations communicate with clarity, strengthen stakeholder
+          confidence, and protect their reputations.
+        </p>
+
+        <div class="sectors-hero__actions">
+          <a class="sectors-link sectors-link--primary" routerLink="/contact">
+            Discuss your needs
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="sectors-link sectors-link--text" href="#sectors-list">
+            Explore sectors
+            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="sectors-hero__art" aria-hidden="true">
+        <div class="sectors-hero__art-grid"></div>
+        <div class="sectors-hero__art-top">
+          <span>CCA / INSTITUTIONAL ADVISORY</span>
+          <span>RWANDA · REGION</span>
+        </div>
+        <div class="sectors-hero__art-center">
+          <span class="sectors-hero__art-index">04</span>
+          <p>Different sectors.<br /><strong>One commitment to trust.</strong></p>
+        </div>
+        <div class="sectors-hero__art-bottom">
+          <span>PUBLIC</span><span>PRIVATE</span><span>DEVELOPMENT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR GRID -->
+  <section class="sectors-section sectors-audiences" id="sectors-list" aria-labelledby="sectors-list-title">
+    <div class="sectors-container">
+      <div class="sectors-section__heading">
+        <div>
+          <p class="sectors-label"><span>01</span> OUR AUDIENCES</p>
+          <h2 id="sectors-list-title">Built around the people and <span>institutions we serve.</span></h2>
+        </div>
+        <p>
+          Our services respond to each organization’s communication objectives,
+          environment, and stakeholder relationships.
+        </p>
+      </div>
+
+      <div class="sectors-grid">
+        @for (sector of sectors; track sector.id) {
+        <article class="sector-card" [attr.aria-labelledby]="'sector-' + sector.id">
+          <div class="sector-card__top">
+            <span class="sector-card__number">{{ sector.number }} / SECTOR</span>
+            <span class="sector-card__icon" aria-hidden="true">
+              <i [class]="sector.icon"></i>
+            </span>
+          </div>
+
+          <span class="sector-card__category">{{ sector.shortName }}</span>
+          <h3 [id]="'sector-' + sector.id">{{ sector.name }}</h3>
+          <p class="sector-card__description">{{ sector.description }}</p>
+
+          <div class="sector-card__details">
+            <h4>Areas of support</h4>
+            <ul>
+              @for (need of sector.needs; track need) {
+              <li>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span>{{ need }}</span>
+              </li>
+              }
+            </ul>
+          </div>
+
+          <div class="sector-card__services">
+            <p>Relevant expertise</p>
+            @for (service of sector.relatedServices; track service.route) {
+            <a [routerLink]="service.route">
+              {{ service.label }}
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            }
+          </div>
+        </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR APPROACH -->
+  <section class="sectors-section sectors-approach" aria-labelledby="sectors-approach-title">
+    <div class="sectors-container sectors-approach__grid">
+      <div class="sectors-approach__copy">
+        <p class="sectors-label sectors-label--light"><span>02</span> THE CCA APPROACH</p>
+        <h2 id="sectors-approach-title">Different challenges. <span>Thoughtful communication.</span></h2>
+        <p>
+          CCA’s advisory-driven approach goes beyond traditional publicity.
+          It emphasizes strategic messaging, stakeholder engagement,
+          institutional credibility, and long-term trust.
+        </p>
+        <a class="sectors-link sectors-link--light" routerLink="/about">
+          Learn about CCA
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <ol class="sectors-approach__list">
+        @for (step of approach; track step.number) {
+        <li>
+          <span class="sectors-approach__number">{{ step.number }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sectors-section sectors-cta" aria-labelledby="sectors-cta-title">
+    <div class="sectors-container sectors-cta__grid">
+      <div>
+        <p class="sectors-label"><span>03</span> LET'S CONNECT</p>
+        <h2 id="sectors-cta-title">Your communication goals <span>deserve a clear strategy.</span></h2>
+        <p>
+          Tell us about your organization’s priorities and explore how CCA’s
+          communication advisory services could support them.
+        </p>
+      </div>
+      <a class="sectors-link sectors-link--primary" routerLink="/contact">
+        Request a consultation
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+</article>
