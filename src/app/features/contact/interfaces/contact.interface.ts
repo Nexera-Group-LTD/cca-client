@@ -1,4 +1,12 @@
-export type ContactInquiryType = 'strategic-advisory' | 'media-relations' | 'crisis-reputation' | 'digital-executive' | 'event-management' | 'photography' | 'training' | 'general';
+export type ContactInquiryType =
+  | 'strategic-advisory'
+  | 'media-relations'
+  | 'crisis-reputation'
+  | 'digital-executive'
+  | 'event-management'
+  | 'photography'
+  | 'training'
+  | 'general';
 
 export interface CreateContactInquiry {
   fullName: string;

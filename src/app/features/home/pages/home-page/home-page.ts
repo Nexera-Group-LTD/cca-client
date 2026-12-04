@@ -98,7 +98,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
     },
   ];
 
-  readonly slideDurationMs = 5000;
+  readonly slideDurationMs = 10000;
   activeSlideIndex = 0;
   autoplayPaused = false;
 

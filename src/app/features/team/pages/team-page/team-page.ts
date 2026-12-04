@@ -79,25 +79,27 @@ export class TeamPage {
       name: 'Eric SHYAKA',
       role: 'Founder & CEO',
       description:
-        'Provides strategic leadership and oversees the firm’s communication advisory direction.',
+        'Leads CCA’s strategic vision and advisory practice, guiding organizations in building credible reputations, strengthening stakeholder relationships, and achieving meaningful communication outcomes.',
       image: '/images/ceo.png',
-      imageIsPlaceholder: true,
+      imageIsPlaceholder: false,
     },
     {
       id: 'communication-expert',
+      name: 'Marcel NTAWIHEBA',
       role: 'Associate Communication Expert',
       description:
-        'Supports communication planning, stakeholder engagement, institutional messaging, and strategic advisory activities.',
-      image: this.defaultTeamImage,
-      imageIsPlaceholder: true,
+        'Develops strategic communication approaches that strengthen institutional messaging, enhance stakeholder engagement, and align communication initiatives with organizational objectives.',
+      image: '/images/ase.png',
+      imageIsPlaceholder: false,
     },
     {
       id: 'media-digital',
-      role: 'Media & Digital',
+      name: 'Yvan KUBWIMANA',
+      role: 'Media & Digital Specialist',
       description:
-        'Supports media engagement, digital communication, and institutional content development.',
-      image: this.defaultTeamImage,
-      imageIsPlaceholder: true,
+        'Brings institutional stories to life through strategic media engagement, digital communication, and compelling content that strengthens visibility and connects organizations with their audiences.',
+      image: '/images/mds.png',
+      imageIsPlaceholder: false,
     },
   ];
 
