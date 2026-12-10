@@ -1,23 +1,19 @@
 <article class="home-page">
-  <!-- HERO: content and visual change together every five seconds -->
-  <section class="home-hero" aria-label="CCA communication advisory highlights" aria-roledescription="carousel">
+  <section class="home-hero" aria-label="CCA communication advisory">
     <div class="home-container home-hero__grid">
       <div class="home-hero__content">
-        <!-- Recreate only the changing content to restart the entrance animation. -->
-        @for (slide of heroSlides; track $index) {
-        @if (activeSlideIndex === $index) {
-        <div class="home-hero__copy" [attr.aria-label]="'Slide ' + ($index + 1)">
+        <div class="home-hero__copy">
           <p class="home-eyebrow home-hero__eyebrow home-hero__animate home-hero__animate--eyebrow">
-            <span class="home-eyebrow__line" aria-hidden="true"></span>
-            {{ slide.eyebrow }}
+            <!-- <span class="home-eyebrow__line" aria-hidden="true"></span> -->
+            {{ heroSlide.eyebrow }}
           </p>
           <h1 class="home-hero__title home-hero__animate home-hero__animate--title" id="home-title">
-            {{ slide.lead }}
-            <span>{{ slide.highlight }}</span>
-            <span class="home-hero__title-ending">{{ slide.ending }}</span>
+            {{ heroSlide.lead }}
+            <span>{{ heroSlide.highlight }}</span>
+            <span class="home-hero__title-ending">{{ heroSlide.ending }}</span>
           </h1>
           <p class="home-hero__description home-hero__animate home-hero__animate--description">
-            {{ slide.description }}
+            {{ heroSlide.description }}
           </p>
           <div class="home-hero__actions home-hero__animate home-hero__animate--actions">
             <a class="home-button home-button--primary" routerLink="/contact">
@@ -30,65 +26,12 @@
             </a>
           </div>
         </div>
-        }
-        }
-
-        <div class="home-hero__carousel-controls" aria-label="Hero slide controls">
-          <div class="home-hero__indicators" aria-label="Choose a slide">
-            @for (slide of heroSlides; track $index) {
-            <button type="button" class="home-hero__indicator"
-              [class.home-hero__indicator--active]="activeSlideIndex === $index"
-              [attr.aria-label]="'Show slide ' + ($index + 1) + ' of ' + heroSlides.length"
-              [attr.aria-current]="activeSlideIndex === $index ? 'true' : null" (click)="goToSlide($index)"><span
-                class="home-hero__indicator-fill"></span></button>
-            }
-          </div>
-          <span class="home-hero__slide-count" aria-hidden="true">
-            {{ (activeSlideIndex + 1).toString().padStart(2, '0') }} / {{ heroSlides.length.toString().padStart(2, '0')
-            }}
-          </span>
-          <button type="button" class="home-hero__control" (click)="previousSlide()" aria-label="Previous slide">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="home-hero__control" (click)="nextSlide()" aria-label="Next slide">
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="home-hero__control home-hero__control--pause" (click)="toggleAutoplay()"
-            [attr.aria-label]="autoplayPaused ? 'Play automatic slides' : 'Pause automatic slides'">
-            <i [class]="autoplayPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause'" aria-hidden="true"></i>
-          </button>
-        </div>
-
-        @for (slide of heroSlides; track $index) {
-        @if (activeSlideIndex === $index) {
         <div class="home-hero__footnote home-hero__animate home-hero__animate--footnote">
           <span class="home-hero__footnote-mark" aria-hidden="true"></span>
-          {{ slide.footnote }}
+          {{ heroSlide.footnote }}
         </div>
-        }
-        }
       </div>
 
-      <!-- The blue panel remains mounted; only the text enters on slide changes. -->
-      <div class="home-hero__visual" aria-hidden="true">
-        <div class="home-hero__visual-grid"></div>
-        <div class="home-hero__orb home-hero__orb--one"></div>
-        <div class="home-hero__orb home-hero__orb--two"></div>
-        @for (slide of heroSlides; track $index) {
-        @if (activeSlideIndex === $index) {
-        <div class="home-hero__visual-content">
-          <span class="home-hero__visual-top home-hero__visual-enter home-hero__visual-enter--top">{{ slide.visualTop
-            }}</span>
-          <span class="home-hero__visual-message home-hero__visual-enter home-hero__visual-enter--message">
-            {{ slide.visualLead }}<br />
-            <em>{{ slide.visualHighlight }}</em>
-          </span>
-          <span class="home-hero__visual-bottom home-hero__visual-enter home-hero__visual-enter--bottom">{{
-            slide.visualBottom }}</span>
-        </div>
-        }
-        }
-      </div>
     </div>
   </section>
 

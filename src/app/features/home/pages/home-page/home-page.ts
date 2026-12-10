@@ -1,16 +1,7 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  Inject,
-  OnDestroy,
-  PLATFORM_ID,
-} from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 interface HeroSlide {
-  readonly eyebrow: string;
+  readonly eyebrow: string | null;
   readonly lead: string;
   readonly highlight: string;
   readonly ending: string;
@@ -42,10 +33,10 @@ interface SectorPreview {
   styleUrl: './home-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePage implements AfterViewInit, OnDestroy {
+export class HomePage {
   readonly heroSlides: readonly HeroSlide[] = [
     {
-      eyebrow: 'Rwanda-focused communication advisory',
+      eyebrow: null,
       lead: 'Communicate with',
       highlight: 'clarity.',
       ending: 'Lead with confidence.',
@@ -98,79 +89,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
     },
   ];
 
-  readonly slideDurationMs = 10000;
-  activeSlideIndex = 0;
-  autoplayPaused = false;
-
-  private carouselTimer?: ReturnType<typeof setInterval>;
-  private readonly browser: boolean;
-
-  constructor(
-    @Inject(PLATFORM_ID) platformId: object,
-    private readonly cdr: ChangeDetectorRef,
-  ) {
-    this.browser = isPlatformBrowser(platformId);
-  }
-
-  get activeSlide(): HeroSlide {
-    return this.heroSlides[this.activeSlideIndex];
-  }
-
-  ngAfterViewInit(): void {
-    if (!this.browser) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.autoplayPaused = true;
-      this.cdr.markForCheck();
-      return;
-    }
-    this.startAutoplay();
-  }
-
-  ngOnDestroy(): void {
-    this.stopAutoplay();
-  }
-
-  goToSlide(index: number): void {
-    const length = this.heroSlides.length;
-    this.activeSlideIndex = ((index % length) + length) % length;
-    this.restartAutoplay();
-    this.cdr.markForCheck();
-  }
-
-  nextSlide(): void {
-    this.goToSlide(this.activeSlideIndex + 1);
-  }
-
-  previousSlide(): void {
-    this.goToSlide(this.activeSlideIndex - 1);
-  }
-
-  toggleAutoplay(): void {
-    this.autoplayPaused = !this.autoplayPaused;
-    if (this.autoplayPaused) this.stopAutoplay();
-    else this.startAutoplay();
-    this.cdr.markForCheck();
-  }
-
-  private startAutoplay(): void {
-    if (!this.browser || this.autoplayPaused) return;
-    this.stopAutoplay();
-    this.carouselTimer = setInterval(() => {
-      this.activeSlideIndex = (this.activeSlideIndex + 1) % this.heroSlides.length;
-      this.cdr.markForCheck();
-    }, this.slideDurationMs);
-  }
-
-  private stopAutoplay(): void {
-    if (this.carouselTimer !== undefined) {
-      clearInterval(this.carouselTimer);
-      this.carouselTimer = undefined;
-    }
-  }
-
-  private restartAutoplay(): void {
-    if (!this.autoplayPaused) this.startAutoplay();
-  }
+  readonly heroSlide = this.heroSlides[0];
 
   readonly services: readonly ServicePreview[] = [
     {

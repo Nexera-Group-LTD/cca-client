@@ -78,7 +78,7 @@
               "extractLicenses": false,
               "sourceMap": true,
               "security": {
-                "allowedHosts": ["localhost", "127.0.0.1", "0.0.0.0"]
+                "allowedHosts": ["localhost", "127.0.0.1", "0.0.0.0", "10.8.122.18"]
               }
             },
             "staging": {
@@ -182,7 +182,7 @@
               "proxyConfig": "proxy/proxy.dev.mjs",
               "host": "0.0.0.0",
               "port": 4200,
-              "allowedHosts": ["localhost", "127.0.0.1", "10.8.120.117"]
+              "allowedHosts": ["localhost", "127.0.0.1", "10.8.120.117", "10.8.122.18"]
             },
             "staging": {
               "buildTarget": "client:build:staging",
